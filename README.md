@@ -51,6 +51,15 @@ Die Daten stammen aus dem [WattMonitor](https://wattmonitor.ewe-netz.de) von EWE
 
 AGPL-3.0 – siehe [LICENSE](LICENSE)
 
+---
+
+<p align="center">
+  Made with ❤️ by<br><br>
+  <a href="https://www.lilapixel.de">
+    <img src="lilapixel-logo.png" alt="lilapixel" width="80">
+  </a>
+</p>
+
 ## Impressum
 
 Dieses Projekt ist eine Eigenentwicklung von [lilapixel](https://www.lilapixel.de).  

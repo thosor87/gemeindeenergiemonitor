@@ -4,7 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Samtgemeinde Dörpen – Energiemonitor</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2315803d'/><text y='.88em' font-size='72' x='12'>⚡</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2315803d'/><text y='.88em' font-size='72' x='12'>⚡</text></svg>">
+<meta name="description" content="Echtzeit-Energiemonitor für die 9 Gemeinden der Samtgemeinde Dörpen – Eigenversorgung, Erzeugung und Verbrauch alle 15 Minuten.">
+<meta property="og:type"        content="website">
+<meta property="og:url"         content="https://gemeindeenergiemonitor.vercel.app">
+<meta property="og:title"       content="Samtgemeinde Dörpen – Energiemonitor">
+<meta property="og:description" content="Wie viel Strom erzeugen Dörpen, Dersum, Heede und Co. gerade selbst? Echtzeit-Daten für alle 9 Gemeinden – Wind, Solar, Biomasse alle 15 Minuten.">
+<meta property="og:image"       content="https://gemeindeenergiemonitor.vercel.app/og.svg">
+<meta property="og:locale"      content="de_DE">
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:title"       content="Samtgemeinde Dörpen – Energiemonitor">
+<meta name="twitter:description" content="Echtzeit-Eigenversorgung für 9 Gemeinden – Wind, Solar, Biomasse alle 15 Min.">
+<meta name="twitter:image"       content="https://gemeindeenergiemonitor.vercel.app/og.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -433,7 +445,7 @@ function renderCard(m, d) {
 
   /* ── BACK ── */
   const back = `
-    <div class="card-face card-back">
+    <div class="card-face card-back card-front-clickable" onclick="this.closest('.card-outer').classList.remove('flipped')">
       <div class="card-stripe" style="background:${col}"></div>
       <div class="card-body">
         <div class="back-nav">

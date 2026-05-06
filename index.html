@@ -7,233 +7,172 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  :root {
+    --green:  #16a34a;
+    --blue:   #1d6fb5;
+    --amber:  #b45309;
+    --red:    #b91c1c;
+    --bg:     #e8f5ec;
+  }
+
   body {
-    font-family: 'Open Sans', -apple-system, sans-serif;
+    font-family: 'Inter', -apple-system, sans-serif;
     min-height: 100vh;
-    /* Watercolor landscape gradient — sky → meadow → earth */
     background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(178,220,240,.55) 0%, transparent 70%),
-      radial-gradient(ellipse 100% 50% at 20% 100%, rgba(160,210,180,.45) 0%, transparent 65%),
-      radial-gradient(ellipse 80% 50% at 80% 90%, rgba(130,195,160,.35) 0%, transparent 60%),
-      linear-gradient(180deg, #dff0f7 0%, #e8f5ec 45%, #d8eee0 100%);
+      radial-gradient(ellipse 90% 55% at 50% -5%,  rgba(160,215,235,.6) 0%, transparent 68%),
+      radial-gradient(ellipse 110% 45% at 15% 105%, rgba(140,205,165,.5) 0%, transparent 62%),
+      radial-gradient(ellipse  80% 45% at 85%  95%, rgba(120,190,148,.4) 0%, transparent 58%),
+      linear-gradient(175deg, #daeef7 0%, #e4f3ea 40%, #d2ecdc 100%);
     background-attachment: fixed;
-    color: #1a2e1a;
+    color: #0d1f10;
   }
 
   /* ── Header ── */
   header {
-    background: rgba(255,255,255,.82);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,.6);
-    padding: 0 32px;
-    height: 62px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    box-shadow: 0 1px 16px rgba(0,0,0,.06);
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,.55);
+    padding: 0 36px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 20;
+    box-shadow: 0 1px 20px rgba(0,0,0,.07);
   }
 
-  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
 
   .brand-icon {
-    width: 36px; height: 36px;
-    background: linear-gradient(135deg, #3db87a 0%, #1a9e5a 100%);
-    border-radius: 10px;
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    border-radius: 9px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-    box-shadow: 0 2px 8px rgba(29,158,90,.35);
-    flex-shrink: 0;
+    font-size: 1rem; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(21,128,61,.3);
   }
 
-  header h1 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #0d2010;
-    letter-spacing: -0.02em;
-  }
+  header h1 { font-size: 1rem; font-weight: 700; color: #0d1f10; letter-spacing: -.025em; }
 
-  .header-right {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 0.8rem;
-    color: #4a7055;
-    font-variant-numeric: tabular-nums;
-  }
+  .header-right { display: flex; align-items: center; gap: 7px; font-size: .78rem; color: #4a6e52; }
 
-  .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #c8d8cc;
-    flex-shrink: 0;
-  }
-
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #b8cebe; flex-shrink: 0; }
   .dot.live {
-    background: #3db87a;
-    box-shadow: 0 0 0 3px rgba(61,184,122,.2);
-    animation: glow 2.5s ease-in-out infinite;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34,197,94,.2);
+    animation: pulse 2.5s ease-in-out infinite;
   }
-
-  @keyframes glow {
-    0%, 100% { box-shadow: 0 0 0 3px rgba(61,184,122,.2); }
-    50%       { box-shadow: 0 0 0 6px rgba(61,184,122,.08); }
-  }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.2)} 50%{box-shadow:0 0 0 7px rgba(34,197,94,.06)} }
 
   /* ── Grid ── */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-    gap: 20px;
-    padding: 28px 32px;
-    max-width: 1440px;
-    margin: 0 auto;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+    padding: 24px 32px;
+    max-width: 1480px; margin: 0 auto;
   }
 
   /* ── Card ── */
   .card {
-    background: rgba(255,255,255,.88);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(255,255,255,.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 20px;
-    border: 1px solid rgba(255,255,255,.9);
-    box-shadow:
-      0 1px 2px rgba(0,0,0,.04),
-      0 4px 16px rgba(0,0,0,.06),
-      inset 0 1px 0 rgba(255,255,255,.8);
-    display: flex; flex-direction: column;
+    border: 1px solid rgba(255,255,255,.92);
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.07),
+                inset 0 1px 0 rgba(255,255,255,.8);
     overflow: hidden;
-    transition: transform .2s ease, box-shadow .2s ease;
+    transition: transform .18s ease, box-shadow .18s ease;
   }
-
   .card:hover {
     transform: translateY(-3px);
-    box-shadow:
-      0 4px 8px rgba(0,0,0,.06),
-      0 20px 40px rgba(0,0,0,.1),
-      inset 0 1px 0 rgba(255,255,255,.9);
+    box-shadow: 0 4px 10px rgba(0,0,0,.07), 0 20px 44px rgba(0,0,0,.1),
+                inset 0 1px 0 rgba(255,255,255,.9);
   }
 
-  .card-stripe { height: 4px; }
+  .card-stripe { height: 3px; }
 
-  .card-body {
-    padding: 18px 20px 20px;
-    display: flex; flex-direction: column; gap: 14px;
-  }
+  .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
 
-  /* card header */
+  /* Header row */
   .card-head { display: flex; align-items: center; gap: 10px; }
 
   .wappen {
-    width: 40px; height: 40px;
-    border-radius: 10px;
-    border: 1px solid rgba(0,0,0,.08);
-    background: #f4faf6;
+    width: 38px; height: 38px; border-radius: 9px;
+    border: 1px solid rgba(0,0,0,.07); background: rgba(240,249,244,.9);
     display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
+    overflow: hidden; flex-shrink: 0;
     box-shadow: 0 1px 4px rgba(0,0,0,.06);
   }
+  .wappen img { width: 30px; height: 30px; object-fit: contain; }
 
-  .wappen img { width: 32px; height: 32px; object-fit: contain; }
-
-  .card-head h2 {
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: #0d2010;
-  }
-
+  .card-head h2 { font-size: .97rem; font-weight: 700; letter-spacing: -.015em; color: #0d1f10; }
   .card-head a { text-decoration: none; color: inherit; }
-  .card-head a:hover { color: #1a9e5a; }
+  .card-head a:hover { color: #15803d; }
 
-  /* ring */
-  .ring-wrap {
-    display: flex; justify-content: center;
-    padding: 2px 0;
+  /* Ring */
+  .ring-wrap { display: flex; justify-content: center; padding: 2px 0; }
+
+  /* Mix sections */
+  .mix-section { display: flex; flex-direction: column; gap: 5px; }
+
+  .mix-title {
+    display: flex; align-items: center; gap: 5px;
+    font-size: .64rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .07em;
+    color: #6a9272;
   }
 
-  /* energy mix */
-  .mix { display: flex; flex-direction: column; gap: 8px; }
+  .mix-title svg { opacity: .7; }
 
   .mix-bar {
-    height: 8px;
-    border-radius: 99px;
-    display: flex; overflow: hidden;
-    background: #e8f0eb;
-    gap: 2px;
+    height: 7px; border-radius: 99px; display: flex; overflow: hidden;
+    background: rgba(0,0,0,.06); gap: 2px;
   }
-
   .mix-bar > div { border-radius: 99px; }
 
-  .mix-chips { display: flex; flex-wrap: wrap; gap: 5px 12px; }
-
-  .chip {
-    display: flex; align-items: center; gap: 5px;
-    font-size: 0.73rem; color: #3a5542;
-  }
-
+  .mix-chips { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .chip { display: flex; align-items: center; gap: 4px; font-size: .71rem; color: #3a5542; }
   .chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
-  /* kW boxes */
+  /* Two mix sections side by side on wider cards */
+  .mix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* KW boxes */
   .kw-row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(0,0,0,.06);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+    padding-top: 10px; border-top: 1px solid rgba(0,0,0,.06);
   }
-
   .kw-box {
-    background: rgba(240,248,243,.8);
-    border: 1px solid rgba(0,0,0,.05);
-    border-radius: 11px;
-    padding: 8px 10px;
+    background: rgba(237,248,241,.85); border: 1px solid rgba(0,0,0,.05);
+    border-radius: 10px; padding: 7px 10px;
   }
+  .kw-label { font-size: .62rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #7aaa84; margin-bottom: 2px; }
+  .kw-val { font-size: .88rem; font-weight: 700; color: #0d1f10; font-variant-numeric: tabular-nums; }
 
-  .kw-label {
-    font-size: 0.64rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: .06em;
-    color: #7a9e82;
-    margin-bottom: 3px;
-  }
-
-  .kw-val {
-    font-size: 0.92rem; font-weight: 700;
-    color: #0d2010;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* saldo */
+  /* Saldo */
   .saldo {
     display: flex; align-items: center; justify-content: center; gap: 5px;
-    padding: 8px 14px;
-    border-radius: 99px;
-    font-size: 0.77rem; font-weight: 700;
-    border: 1.5px solid;
-    line-height: 1;
+    padding: 7px 14px; border-radius: 99px;
+    font-size: .76rem; font-weight: 700; border: 1.5px solid; line-height: 1;
   }
+  .saldo.pos { background: rgba(240,253,244,.95); color: #15803d; border-color: #86efac; }
+  .saldo.neg { background: rgba(254,242,242,.95); color: #b91c1c; border-color: #fca5a5; }
 
-  .saldo.pos { background: rgba(240,253,244,.9); color: #15803d; border-color: #86efac; }
-  .saldo.neg { background: rgba(254,242,242,.9); color: #b91c1c; border-color: #fca5a5; }
-
-  /* footer */
-  footer {
-    text-align: center;
-    font-size: 0.72rem; color: #5a7a62;
-    padding: 20px 32px 36px;
-  }
-
+  /* Footer */
+  footer { text-align: center; font-size: .7rem; color: #5a7862; padding: 18px 32px 32px; }
   footer a { color: #2d6e3a; text-decoration: none; }
   footer a:hover { text-decoration: underline; }
 
   @media (max-width: 640px) {
     header { padding: 0 16px; }
-    header h1 { font-size: 0.9rem; }
-    .grid { padding: 12px; gap: 12px; }
+    header h1 { font-size: .88rem; }
+    .grid { padding: 10px; gap: 10px; }
+    .mix-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -254,7 +193,7 @@
 
 <footer>
   Datenquelle:&nbsp;<a href="https://wattmonitor.ewe-netz.de" target="_blank">WattMonitor EWE Netz</a>
-  &nbsp;·&nbsp; 15-Minuten-Snapshots &nbsp;·&nbsp; Aktualisierung alle 15 Min.
+  &nbsp;·&nbsp; 15-Minuten-Snapshots &nbsp;·&nbsp; Aktualisierung alle 15&thinsp;Min.
 </footer>
 
 <script>
@@ -270,82 +209,88 @@ const MUNICIPALITIES = [
   { name: "Wippingen",  slug: "wippingen",  key: "03454060" },
 ];
 
-const C = { wind: "#2d8fda", solar: "#f0a500", bio: "#3db87a", wasser: "#18b8d8" };
+const GEN_C  = { wind: "#2d8fda", solar: "#e09000", bio: "#22c55e", wasser: "#06b6d4" };
+const CON_C  = { gewerbe: "#f97316", privat: "#8b5cf6", kommune: "#94a3b8" };
 
 function statusColor(p) {
-  if (p >= 200) return "#15803d";
+  if (p >= 200) return "#16a34a";
   if (p >= 100) return "#1d6fb5";
-  if (p >= 50)  return "#c47d00";
+  if (p >= 50)  return "#b45309";
   return "#b91c1c";
 }
 
 function arcPath(pct) {
-  const r = 39, cx = 50, cy = 50;
+  const r = 38, cx = 50, cy = 50;
   const a = Math.min(pct / 100, 1) * 360;
-  if (a >= 360) return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - .001} ${cy - r}`;
+  if (a >= 360) return `M ${cx} ${cy-r} A ${r} ${r} 0 1 1 ${cx-.001} ${cy-r}`;
   const rad = (a - 90) * Math.PI / 180;
-  return `M ${cx} ${cy - r} A ${r} ${r} 0 ${a > 180 ? 1 : 0} 1 ${cx + r * Math.cos(rad)} ${cy + r * Math.sin(rad)}`;
+  return `M ${cx} ${cy-r} A ${r} ${r} 0 ${a>180?1:0} 1 ${cx+r*Math.cos(rad)} ${cy+r*Math.sin(rad)}`;
 }
 
 function fmtPct(p) {
-  if (p >= 10000) return (p / 1000).toFixed(0) + 'k';
-  if (p >= 1000)  return (p / 1000).toFixed(1) + 'k';
+  if (p >= 10000) return (p/1000).toFixed(0)+'k';
+  if (p >= 1000)  return (p/1000).toFixed(1)+'k';
   return String(p);
 }
 
+function mixBar(bars) {
+  return `<div class="mix-bar">${
+    bars.map(b=>`<div style="width:${b.val}%;background:${b.col}" title="${b.label}: ${b.val}%"></div>`).join('')
+  }</div>
+  <div class="mix-chips">${
+    bars.map(b=>`<div class="chip"><div class="chip-dot" style="background:${b.col}"></div>${b.label}&nbsp;${b.val}%</div>`).join('')
+  }</div>`;
+}
+
+const iconGen = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
+const iconCon = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="16 3 12 7 8 3"/></svg>`;
+const iconUp  = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`;
+const iconDn  = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+
 function renderCard(m, d) {
   const v = d.VerbrauchSumme, e = d.ErzeugungSumme;
-  const pct = v > 0 ? Math.round(e / v * 100) : 0;
+  const pct   = v > 0 ? Math.round(e / v * 100) : 0;
   const saldo = e - v;
-  const col = statusColor(pct);
+  const col   = statusColor(pct);
   const label = fmtPct(pct);
-  const fs = label.length > 5 ? 10 : label.length > 4 ? 12 : 15;
-
-  /* subtle glow ring behind arc for high values */
-  const glowOpacity = pct >= 100 ? 0.12 : 0;
+  const fs    = label.length > 5 ? 10 : label.length > 4 ? 12 : 15;
 
   const ring = `
-    <svg width="156" height="156" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="39" fill="none" stroke="#ddeee5" stroke-width="11"/>
-      ${pct >= 100 ? `<circle cx="50" cy="50" r="39" fill="none" stroke="${col}" stroke-width="18" opacity="${glowOpacity}"/>` : ''}
+    <svg width="152" height="152" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="11"/>
+      ${pct>=100 ? `<circle cx="50" cy="50" r="38" fill="none" stroke="${col}" stroke-width="20" opacity=".08"/>` : ''}
       <path d="${arcPath(pct)}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round"/>
-      <text x="50" y="47" text-anchor="middle" dominant-baseline="middle"
+      <text x="50" y="46" text-anchor="middle" dominant-baseline="middle"
             font-size="${fs}" font-weight="800" fill="${col}"
-            font-family="'Open Sans',-apple-system,sans-serif">${label}%</text>
-      <text x="50" y="62" text-anchor="middle"
-            font-size="6" fill="#7a9e82"
-            font-family="'Open Sans',-apple-system,sans-serif">Eigenversorgung</text>
+            font-family="Inter,-apple-system,sans-serif">${label}%</text>
+      <text x="50" y="61" text-anchor="middle"
+            font-size="5.8" fill="#7aaa84"
+            font-family="Inter,-apple-system,sans-serif">Eigenversorgung</text>
     </svg>`;
 
-  const bars = [
-    { label: "Wind",     val: d.ErzeugungWindProzent,     col: C.wind },
-    { label: "Solar",    val: d.ErzeugungPvProzent,       col: C.solar },
-    { label: "Biomasse", val: d.ErzeugungBiomasseProzent, col: C.bio },
-    { label: "Wasser",   val: d.ErzeugungWasserProzent,   col: C.wasser },
+  const genBars = [
+    { label: "Wind",     val: d.ErzeugungWindProzent,     col: GEN_C.wind },
+    { label: "Solar",    val: d.ErzeugungPvProzent,       col: GEN_C.solar },
+    { label: "Biomasse", val: d.ErzeugungBiomasseProzent, col: GEN_C.bio },
+    { label: "Wasser",   val: d.ErzeugungWasserProzent,   col: GEN_C.wasser },
   ].filter(b => b.val > 0);
 
-  const mixHtml = bars.length ? `
-    <div class="mix">
-      <div class="mix-bar">
-        ${bars.map(b => `<div style="width:${b.val}%;background:${b.col}" title="${b.label}: ${b.val}%"></div>`).join('')}
-      </div>
-      <div class="mix-chips">
-        ${bars.map(b => `<div class="chip"><div class="chip-dot" style="background:${b.col}"></div>${b.label}&nbsp;${b.val}%</div>`).join('')}
-      </div>
-    </div>` : '';
+  const conBars = [
+    { label: "Gewerbe", val: d.VerbrauchGewerbeProzent, col: CON_C.gewerbe },
+    { label: "Privat",  val: d.VerbrauchPrivatProzent,  col: CON_C.privat },
+    { label: "Kommune", val: d.VerbrauchKommuneProzent, col: CON_C.kommune },
+  ].filter(b => b.val > 0);
 
-  const ewKw = (e / 1000).toFixed(0);
-  const vwKw = (v / 1000).toFixed(0);
-  const saldoKw = Math.abs(saldo / 1000).toFixed(0);
-  const isPos = saldo >= 0;
-
-  const up = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`;
-  const dn = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+  const ewKw   = (e/1000).toFixed(0);
+  const vwKw   = (v/1000).toFixed(0);
+  const saldoK = Math.abs(saldo/1000).toFixed(0);
+  const isPos  = saldo >= 0;
 
   return `
   <div class="card">
     <div class="card-stripe" style="background:${col}"></div>
     <div class="card-body">
+
       <div class="card-head">
         <div class="wappen">
           <img src="https://wattmonitor.ewe-netz.de/-/media/ewe-kip/inhaltsbilder/wappen/${m.key}_wappen.png"
@@ -353,8 +298,22 @@ function renderCard(m, d) {
         </div>
         <h2><a href="https://wattmonitor.ewe-netz.de/${m.slug}" target="_blank">${m.name}</a></h2>
       </div>
+
       <div class="ring-wrap">${ring}</div>
-      ${mixHtml}
+
+      <div class="mix-grid">
+        ${genBars.length ? `
+        <div class="mix-section">
+          <div class="mix-title">${iconGen} Erzeugung</div>
+          ${mixBar(genBars)}
+        </div>` : ''}
+        ${conBars.length ? `
+        <div class="mix-section">
+          <div class="mix-title">${iconCon} Verbrauch</div>
+          ${mixBar(conBars)}
+        </div>` : ''}
+      </div>
+
       <div class="kw-row">
         <div class="kw-box">
           <div class="kw-label">⚡ Erzeugt</div>
@@ -365,16 +324,18 @@ function renderCard(m, d) {
           <div class="kw-val">${vwKw} kW</div>
         </div>
       </div>
-      <div class="saldo ${isPos ? 'pos' : 'neg'}">
-        ${isPos ? up + '&nbsp;Netzeinspeisung' : dn + '&nbsp;Netzbezug'}:&nbsp;<b>${saldoKw} kW</b>
+
+      <div class="saldo ${isPos?'pos':'neg'}">
+        ${isPos ? iconUp+'&nbsp;Netzeinspeisung' : iconDn+'&nbsp;Netzbezug'}:&nbsp;<b>${saldoK} kW</b>
       </div>
+
     </div>
   </div>`;
 }
 
 async function loadAll() {
   const grid = document.getElementById('grid');
-  const dot = document.getElementById('dot');
+  const dot  = document.getElementById('dot');
 
   const results = await Promise.all(
     MUNICIPALITIES.map(m =>
@@ -388,18 +349,18 @@ async function loadAll() {
 
   const valid = results.filter(r => r && r.d);
   if (!valid.length) {
-    grid.innerHTML = '<p style="grid-column:1/-1;padding:48px;color:#5a7a62;text-align:center;opacity:.7">Keine Daten verfügbar – bitte später erneut versuchen.</p>';
+    grid.innerHTML = '<p style="grid-column:1/-1;padding:48px;color:#5a7862;text-align:center;opacity:.7">Keine Daten verfügbar – bitte später erneut versuchen.</p>';
     return;
   }
 
   const ts = new Date(valid[0].d.Zeitpunkt);
   document.getElementById('ts').textContent =
-    `Stand: ${ts.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${ts.toLocaleDateString('de-DE')}`;
+    `Stand: ${ts.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} · ${ts.toLocaleDateString('de-DE')}`;
   dot.classList.add('live');
 
   valid.sort((a, b) => {
-    const pa = a.d.VerbrauchSumme > 0 ? a.d.ErzeugungSumme / a.d.VerbrauchSumme : 0;
-    const pb = b.d.VerbrauchSumme > 0 ? b.d.ErzeugungSumme / b.d.VerbrauchSumme : 0;
+    const pa = a.d.VerbrauchSumme > 0 ? a.d.ErzeugungSumme/a.d.VerbrauchSumme : 0;
+    const pb = b.d.VerbrauchSumme > 0 ? b.d.ErzeugungSumme/b.d.VerbrauchSumme : 0;
     return pb - pa;
   });
 

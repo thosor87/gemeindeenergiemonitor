@@ -3,57 +3,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samtgemeinde Dörpen – WattMonitor</title>
+<title>Samtgemeinde Dörpen – Energiemonitor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #222; }
-  header {
-    background: #fff; padding: 18px 32px; display: flex; align-items: center;
-    justify-content: space-between; box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Open Sans', -apple-system, sans-serif;
+    min-height: 100vh;
+    /* Watercolor landscape gradient — sky → meadow → earth */
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(178,220,240,.55) 0%, transparent 70%),
+      radial-gradient(ellipse 100% 50% at 20% 100%, rgba(160,210,180,.45) 0%, transparent 65%),
+      radial-gradient(ellipse 80% 50% at 80% 90%, rgba(130,195,160,.35) 0%, transparent 60%),
+      linear-gradient(180deg, #dff0f7 0%, #e8f5ec 45%, #d8eee0 100%);
+    background-attachment: fixed;
+    color: #1a2e1a;
   }
-  header h1 { font-size: 1.4rem; font-weight: 700; }
-  header span { font-size: 0.85rem; color: #666; }
+
+  /* ── Header ── */
+  header {
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.6);
+    padding: 0 32px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 1px 16px rgba(0,0,0,.06);
+  }
+
+  .brand { display: flex; align-items: center; gap: 11px; }
+
+  .brand-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #3db87a 0%, #1a9e5a 100%);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(29,158,90,.35);
+    flex-shrink: 0;
+  }
+
+  header h1 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0d2010;
+    letter-spacing: -0.02em;
+  }
+
+  .header-right {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.8rem;
+    color: #4a7055;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #c8d8cc;
+    flex-shrink: 0;
+  }
+
+  .dot.live {
+    background: #3db87a;
+    box-shadow: 0 0 0 3px rgba(61,184,122,.2);
+    animation: glow 2.5s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(61,184,122,.2); }
+    50%       { box-shadow: 0 0 0 6px rgba(61,184,122,.08); }
+  }
+
+  /* ── Grid ── */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 18px; padding: 24px 32px;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 20px;
+    padding: 28px 32px;
+    max-width: 1440px;
+    margin: 0 auto;
   }
+
+  /* ── Card ── */
   .card {
-    background: #fff; border-radius: 14px; padding: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,.04),
+      0 4px 16px rgba(0,0,0,.06),
+      inset 0 1px 0 rgba(255,255,255,.8);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 4px 8px rgba(0,0,0,.06),
+      0 20px 40px rgba(0,0,0,.1),
+      inset 0 1px 0 rgba(255,255,255,.9);
+  }
+
+  .card-stripe { height: 4px; }
+
+  .card-body {
+    padding: 18px 20px 20px;
     display: flex; flex-direction: column; gap: 14px;
   }
-  .card-header { display: flex; align-items: center; gap: 10px; }
-  .card-header img { width: 36px; height: 36px; object-fit: contain; }
-  .card-header h2 { font-size: 1.1rem; font-weight: 700; }
-  .pct-ring {
+
+  /* card header */
+  .card-head { display: flex; align-items: center; gap: 10px; }
+
+  .wappen {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,.08);
+    background: #f4faf6;
     display: flex; align-items: center; justify-content: center;
-    flex-direction: column; margin: 4px auto;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
   }
-  .pct-ring svg { overflow: visible; }
-  .pct-label { font-size: 1.6rem; font-weight: 800; }
-  .pct-sub { font-size: 0.7rem; color: #888; text-align: center; }
-  .bars { display: flex; flex-direction: column; gap: 5px; }
-  .bar-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
-  .bar-row .label { width: 58px; color: #555; flex-shrink: 0; }
-  .bar-track { flex: 1; background: #eee; border-radius: 99px; height: 7px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 99px; }
-  .bar-row .val { width: 38px; text-align: right; color: #444; font-size: 0.75rem; }
-  .kw-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: #555; padding-top: 4px; border-top: 1px solid #f0f0f0; }
-  .kw-row span b { color: #222; }
-  .saldo { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; text-align: center; }
-  .saldo.pos { background: #e6f9f0; color: #1a9e60; }
-  .saldo.neg { background: #fff0f0; color: #d43f3f; }
-  footer { text-align: center; font-size: 0.75rem; color: #aaa; padding: 16px; }
+
+  .wappen img { width: 32px; height: 32px; object-fit: contain; }
+
+  .card-head h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #0d2010;
+  }
+
+  .card-head a { text-decoration: none; color: inherit; }
+  .card-head a:hover { color: #1a9e5a; }
+
+  /* ring */
+  .ring-wrap {
+    display: flex; justify-content: center;
+    padding: 2px 0;
+  }
+
+  /* energy mix */
+  .mix { display: flex; flex-direction: column; gap: 8px; }
+
+  .mix-bar {
+    height: 8px;
+    border-radius: 99px;
+    display: flex; overflow: hidden;
+    background: #e8f0eb;
+    gap: 2px;
+  }
+
+  .mix-bar > div { border-radius: 99px; }
+
+  .mix-chips { display: flex; flex-wrap: wrap; gap: 5px 12px; }
+
+  .chip {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 0.73rem; color: #3a5542;
+  }
+
+  .chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  /* kW boxes */
+  .kw-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0,0,0,.06);
+  }
+
+  .kw-box {
+    background: rgba(240,248,243,.8);
+    border: 1px solid rgba(0,0,0,.05);
+    border-radius: 11px;
+    padding: 8px 10px;
+  }
+
+  .kw-label {
+    font-size: 0.64rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .06em;
+    color: #7a9e82;
+    margin-bottom: 3px;
+  }
+
+  .kw-val {
+    font-size: 0.92rem; font-weight: 700;
+    color: #0d2010;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* saldo */
+  .saldo {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    font-size: 0.77rem; font-weight: 700;
+    border: 1.5px solid;
+    line-height: 1;
+  }
+
+  .saldo.pos { background: rgba(240,253,244,.9); color: #15803d; border-color: #86efac; }
+  .saldo.neg { background: rgba(254,242,242,.9); color: #b91c1c; border-color: #fca5a5; }
+
+  /* footer */
+  footer {
+    text-align: center;
+    font-size: 0.72rem; color: #5a7a62;
+    padding: 20px 32px 36px;
+  }
+
+  footer a { color: #2d6e3a; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    header { padding: 0 16px; }
+    header h1 { font-size: 0.9rem; }
+    .grid { padding: 12px; gap: 12px; }
+  }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>⚡ Samtgemeinde Dörpen – Energiemonitor</h1>
-  <span id="ts">Wird geladen…</span>
+  <div class="brand">
+    <div class="brand-icon">⚡</div>
+    <h1>Samtgemeinde Dörpen – Energiemonitor</h1>
+  </div>
+  <div class="header-right">
+    <div class="dot" id="dot"></div>
+    <span id="ts">Wird geladen…</span>
+  </div>
 </header>
+
 <div class="grid" id="grid"></div>
-<footer>Datenquelle: <a href="https://wattmonitor.ewe-netz.de" target="_blank">WattMonitor EWE Netz</a> · 15-Minuten-Snapshots · Aktualisierung alle 15 Min.</footer>
+
+<footer>
+  Datenquelle:&nbsp;<a href="https://wattmonitor.ewe-netz.de" target="_blank">WattMonitor EWE Netz</a>
+  &nbsp;·&nbsp; 15-Minuten-Snapshots &nbsp;·&nbsp; Aktualisierung alle 15 Min.
+</footer>
 
 <script>
 const MUNICIPALITIES = [
@@ -68,76 +270,112 @@ const MUNICIPALITIES = [
   { name: "Wippingen",  slug: "wippingen",  key: "03454060" },
 ];
 
-const COLORS = { wind: "#4a90d9", solar: "#f5a623", bio: "#7cb94e", wasser: "#50c8f0" };
+const C = { wind: "#2d8fda", solar: "#f0a500", bio: "#3db87a", wasser: "#18b8d8" };
 
-function ringPath(pct) {
-  const r = 44, cx = 50, cy = 50;
-  const angle = Math.min(pct / 100, 1) * 360;
-  const rad = (angle - 90) * Math.PI / 180;
-  const x = cx + r * Math.cos(rad);
-  const y = cy + r * Math.sin(rad);
-  const large = angle > 180 ? 1 : 0;
-  if (angle >= 360) return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.001} ${cy - r}`;
-  return `M ${cx} ${cy - r} A ${r} ${r} 0 ${large} 1 ${x} ${y}`;
+function statusColor(p) {
+  if (p >= 200) return "#15803d";
+  if (p >= 100) return "#1d6fb5";
+  if (p >= 50)  return "#c47d00";
+  return "#b91c1c";
 }
 
-function pctColor(pct) {
-  if (pct >= 200) return "#1a9e60";
-  if (pct >= 100) return "#4a90d9";
-  if (pct >= 50)  return "#f5a623";
-  return "#d43f3f";
+function arcPath(pct) {
+  const r = 39, cx = 50, cy = 50;
+  const a = Math.min(pct / 100, 1) * 360;
+  if (a >= 360) return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - .001} ${cy - r}`;
+  const rad = (a - 90) * Math.PI / 180;
+  return `M ${cx} ${cy - r} A ${r} ${r} 0 ${a > 180 ? 1 : 0} 1 ${cx + r * Math.cos(rad)} ${cy + r * Math.sin(rad)}`;
+}
+
+function fmtPct(p) {
+  if (p >= 10000) return (p / 1000).toFixed(0) + 'k';
+  if (p >= 1000)  return (p / 1000).toFixed(1) + 'k';
+  return String(p);
 }
 
 function renderCard(m, d) {
   const v = d.VerbrauchSumme, e = d.ErzeugungSumme;
   const pct = v > 0 ? Math.round(e / v * 100) : 0;
   const saldo = e - v;
-  const col = pctColor(pct);
-  const clampedPct = Math.min(pct, 100);
+  const col = statusColor(pct);
+  const label = fmtPct(pct);
+  const fs = label.length > 5 ? 10 : label.length > 4 ? 12 : 15;
+
+  /* subtle glow ring behind arc for high values */
+  const glowOpacity = pct >= 100 ? 0.12 : 0;
+
+  const ring = `
+    <svg width="156" height="156" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="39" fill="none" stroke="#ddeee5" stroke-width="11"/>
+      ${pct >= 100 ? `<circle cx="50" cy="50" r="39" fill="none" stroke="${col}" stroke-width="18" opacity="${glowOpacity}"/>` : ''}
+      <path d="${arcPath(pct)}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round"/>
+      <text x="50" y="47" text-anchor="middle" dominant-baseline="middle"
+            font-size="${fs}" font-weight="800" fill="${col}"
+            font-family="'Open Sans',-apple-system,sans-serif">${label}%</text>
+      <text x="50" y="62" text-anchor="middle"
+            font-size="6" fill="#7a9e82"
+            font-family="'Open Sans',-apple-system,sans-serif">Eigenversorgung</text>
+    </svg>`;
 
   const bars = [
-    { label: "Wind",    val: d.ErzeugungWindProzent,    color: COLORS.wind },
-    { label: "Solar",   val: d.ErzeugungPvProzent,      color: COLORS.solar },
-    { label: "Biomasse",val: d.ErzeugungBiomasseProzent,color: COLORS.bio },
-    { label: "Wasser",  val: d.ErzeugungWasserProzent,  color: COLORS.wasser },
+    { label: "Wind",     val: d.ErzeugungWindProzent,     col: C.wind },
+    { label: "Solar",    val: d.ErzeugungPvProzent,       col: C.solar },
+    { label: "Biomasse", val: d.ErzeugungBiomasseProzent, col: C.bio },
+    { label: "Wasser",   val: d.ErzeugungWasserProzent,   col: C.wasser },
   ].filter(b => b.val > 0);
+
+  const mixHtml = bars.length ? `
+    <div class="mix">
+      <div class="mix-bar">
+        ${bars.map(b => `<div style="width:${b.val}%;background:${b.col}" title="${b.label}: ${b.val}%"></div>`).join('')}
+      </div>
+      <div class="mix-chips">
+        ${bars.map(b => `<div class="chip"><div class="chip-dot" style="background:${b.col}"></div>${b.label}&nbsp;${b.val}%</div>`).join('')}
+      </div>
+    </div>` : '';
+
+  const ewKw = (e / 1000).toFixed(0);
+  const vwKw = (v / 1000).toFixed(0);
+  const saldoKw = Math.abs(saldo / 1000).toFixed(0);
+  const isPos = saldo >= 0;
+
+  const up = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`;
+  const dn = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
 
   return `
   <div class="card">
-    <div class="card-header">
-      <img src="https://wattmonitor.ewe-netz.de/-/media/ewe-kip/inhaltsbilder/wappen/${m.key}_wappen.png"
-           onerror="this.style.display='none'" alt="">
-      <h2><a href="https://wattmonitor.ewe-netz.de/${m.slug}" target="_blank" style="text-decoration:none;color:inherit">${m.name}</a></h2>
-    </div>
-    <div class="pct-ring">
-      <svg width="120" height="120" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="44" fill="none" stroke="#eee" stroke-width="9"/>
-        <path d="${ringPath(clampedPct)}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round"/>
-      </svg>
-      <div class="pct-label" style="color:${col};margin-top:-90px">${pct > 9999 ? (pct/1000).toFixed(0)+'k' : pct}%</div>
-      <div style="height:60px"></div>
-      <div class="pct-sub">Regional erneuerbar<br>erzeugter Strom</div>
-    </div>
-    <div class="bars">
-      ${bars.map(b => `
-        <div class="bar-row">
-          <span class="label">${b.label}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${b.val}%;background:${b.color}"></div></div>
-          <span class="val">${b.val}%</span>
-        </div>`).join('')}
-    </div>
-    <div class="kw-row">
-      <span>⚡ <b>${(e/1000).toFixed(0)} kW</b> erzeugt</span>
-      <span>🏭 <b>${(v/1000).toFixed(0)} kW</b> verbraucht</span>
-    </div>
-    <div class="saldo ${saldo >= 0 ? 'pos' : 'neg'}">
-      ${saldo >= 0 ? '↑ Netzeinspeisung' : '↓ Netzbezug'}: ${Math.abs(saldo/1000).toFixed(0)} kW
+    <div class="card-stripe" style="background:${col}"></div>
+    <div class="card-body">
+      <div class="card-head">
+        <div class="wappen">
+          <img src="https://wattmonitor.ewe-netz.de/-/media/ewe-kip/inhaltsbilder/wappen/${m.key}_wappen.png"
+               onerror="this.style.display='none'" alt="">
+        </div>
+        <h2><a href="https://wattmonitor.ewe-netz.de/${m.slug}" target="_blank">${m.name}</a></h2>
+      </div>
+      <div class="ring-wrap">${ring}</div>
+      ${mixHtml}
+      <div class="kw-row">
+        <div class="kw-box">
+          <div class="kw-label">⚡ Erzeugt</div>
+          <div class="kw-val">${ewKw} kW</div>
+        </div>
+        <div class="kw-box">
+          <div class="kw-label">🏭 Verbraucht</div>
+          <div class="kw-val">${vwKw} kW</div>
+        </div>
+      </div>
+      <div class="saldo ${isPos ? 'pos' : 'neg'}">
+        ${isPos ? up + '&nbsp;Netzeinspeisung' : dn + '&nbsp;Netzbezug'}:&nbsp;<b>${saldoKw} kW</b>
+      </div>
     </div>
   </div>`;
 }
 
 async function loadAll() {
   const grid = document.getElementById('grid');
+  const dot = document.getElementById('dot');
+
   const results = await Promise.all(
     MUNICIPALITIES.map(m =>
       fetch('/api/getdata', {
@@ -149,11 +387,21 @@ async function loadAll() {
   );
 
   const valid = results.filter(r => r && r.d);
-  if (valid.length === 0) { grid.innerHTML = '<p style="padding:24px;color:#888">Keine Daten verfügbar – bitte später erneut versuchen.</p>'; return; }
+  if (!valid.length) {
+    grid.innerHTML = '<p style="grid-column:1/-1;padding:48px;color:#5a7a62;text-align:center;opacity:.7">Keine Daten verfügbar – bitte später erneut versuchen.</p>';
+    return;
+  }
 
   const ts = new Date(valid[0].d.Zeitpunkt);
   document.getElementById('ts').textContent =
-    `Stand: ${ts.toLocaleTimeString('de-DE', {hour:'2-digit',minute:'2-digit'})} – ${ts.toLocaleDateString('de-DE')}`;
+    `Stand: ${ts.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} · ${ts.toLocaleDateString('de-DE')}`;
+  dot.classList.add('live');
+
+  valid.sort((a, b) => {
+    const pa = a.d.VerbrauchSumme > 0 ? a.d.ErzeugungSumme / a.d.VerbrauchSumme : 0;
+    const pb = b.d.VerbrauchSumme > 0 ? b.d.ErzeugungSumme / b.d.VerbrauchSumme : 0;
+    return pb - pa;
+  });
 
   grid.innerHTML = valid.map(({ m, d }) => renderCard(m, d)).join('');
 }

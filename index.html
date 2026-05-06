@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samtgemeinde Dörpen – WattMonitor</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #222; }
+  header {
+    background: #fff; padding: 18px 32px; display: flex; align-items: center;
+    justify-content: space-between; box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  }
+  header h1 { font-size: 1.4rem; font-weight: 700; }
+  header span { font-size: 0.85rem; color: #666; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px; padding: 24px 32px;
+  }
+  .card {
+    background: #fff; border-radius: 14px; padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .card-header { display: flex; align-items: center; gap: 10px; }
+  .card-header img { width: 36px; height: 36px; object-fit: contain; }
+  .card-header h2 { font-size: 1.1rem; font-weight: 700; }
+  .pct-ring {
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; margin: 4px auto;
+  }
+  .pct-ring svg { overflow: visible; }
+  .pct-label { font-size: 1.6rem; font-weight: 800; }
+  .pct-sub { font-size: 0.7rem; color: #888; text-align: center; }
+  .bars { display: flex; flex-direction: column; gap: 5px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+  .bar-row .label { width: 58px; color: #555; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #eee; border-radius: 99px; height: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-row .val { width: 38px; text-align: right; color: #444; font-size: 0.75rem; }
+  .kw-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: #555; padding-top: 4px; border-top: 1px solid #f0f0f0; }
+  .kw-row span b { color: #222; }
+  .saldo { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; text-align: center; }
+  .saldo.pos { background: #e6f9f0; color: #1a9e60; }
+  .saldo.neg { background: #fff0f0; color: #d43f3f; }
+  footer { text-align: center; font-size: 0.75rem; color: #aaa; padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ Samtgemeinde Dörpen – Energiemonitor</h1>
+  <span id="ts">Wird geladen…</span>
+</header>
+<div class="grid" id="grid"></div>
+<footer>Datenquelle: <a href="https://wattmonitor.ewe-netz.de" target="_blank">WattMonitor EWE Netz</a> · 15-Minuten-Snapshots · Aktualisierung alle 15 Min.</footer>
+
+<script>
+const MUNICIPALITIES = [
+  { name: "Dörpen",     slug: "doerpen",    key: "03454008" },
+  { name: "Dersum",     slug: "dersum",     key: "03454007" },
+  { name: "Heede",      slug: "heede",      key: "03454020" },
+  { name: "Kluse",      slug: "kluse",      key: "03454025" },
+  { name: "Lehe",       slug: "lehe",       key: "03454030" },
+  { name: "Neubörger",  slug: "neuboerger", key: "03454037" },
+  { name: "Neulehe",    slug: "neulehe",    key: "03454038" },
+  { name: "Walchum",    slug: "walchum",    key: "03454056" },
+  { name: "Wippingen",  slug: "wippingen",  key: "03454060" },
+];
+
+const COLORS = { wind: "#4a90d9", solar: "#f5a623", bio: "#7cb94e", wasser: "#50c8f0" };
+
+function ringPath(pct) {
+  const r = 44, cx = 50, cy = 50;
+  const angle = Math.min(pct / 100, 1) * 360;
+  const rad = (angle - 90) * Math.PI / 180;
+  const x = cx + r * Math.cos(rad);
+  const y = cy + r * Math.sin(rad);
+  const large = angle > 180 ? 1 : 0;
+  if (angle >= 360) return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.001} ${cy - r}`;
+  return `M ${cx} ${cy - r} A ${r} ${r} 0 ${large} 1 ${x} ${y}`;
+}
+
+function pctColor(pct) {
+  if (pct >= 200) return "#1a9e60";
+  if (pct >= 100) return "#4a90d9";
+  if (pct >= 50)  return "#f5a623";
+  return "#d43f3f";
+}
+
+function renderCard(m, d) {
+  const v = d.VerbrauchSumme, e = d.ErzeugungSumme;
+  const pct = v > 0 ? Math.round(e / v * 100) : 0;
+  const saldo = e - v;
+  const col = pctColor(pct);
+  const clampedPct = Math.min(pct, 100);
+
+  const bars = [
+    { label: "Wind",    val: d.ErzeugungWindProzent,    color: COLORS.wind },
+    { label: "Solar",   val: d.ErzeugungPvProzent,      color: COLORS.solar },
+    { label: "Biomasse",val: d.ErzeugungBiomasseProzent,color: COLORS.bio },
+    { label: "Wasser",  val: d.ErzeugungWasserProzent,  color: COLORS.wasser },
+  ].filter(b => b.val > 0);
+
+  return `
+  <div class="card">
+    <div class="card-header">
+      <img src="https://wattmonitor.ewe-netz.de/-/media/ewe-kip/inhaltsbilder/wappen/${m.key}_wappen.png"
+           onerror="this.style.display='none'" alt="">
+      <h2><a href="https://wattmonitor.ewe-netz.de/${m.slug}" target="_blank" style="text-decoration:none;color:inherit">${m.name}</a></h2>
+    </div>
+    <div class="pct-ring">
+      <svg width="120" height="120" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#eee" stroke-width="9"/>
+        <path d="${ringPath(clampedPct)}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+      <div class="pct-label" style="color:${col};margin-top:-90px">${pct > 9999 ? (pct/1000).toFixed(0)+'k' : pct}%</div>
+      <div style="height:60px"></div>
+      <div class="pct-sub">Regional erneuerbar<br>erzeugter Strom</div>
+    </div>
+    <div class="bars">
+      ${bars.map(b => `
+        <div class="bar-row">
+          <span class="label">${b.label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${b.val}%;background:${b.color}"></div></div>
+          <span class="val">${b.val}%</span>
+        </div>`).join('')}
+    </div>
+    <div class="kw-row">
+      <span>⚡ <b>${(e/1000).toFixed(0)} kW</b> erzeugt</span>
+      <span>🏭 <b>${(v/1000).toFixed(0)} kW</b> verbraucht</span>
+    </div>
+    <div class="saldo ${saldo >= 0 ? 'pos' : 'neg'}">
+      ${saldo >= 0 ? '↑ Netzeinspeisung' : '↓ Netzbezug'}: ${Math.abs(saldo/1000).toFixed(0)} kW
+    </div>
+  </div>`;
+}
+
+async function loadAll() {
+  const grid = document.getElementById('grid');
+  const results = await Promise.all(
+    MUNICIPALITIES.map(m =>
+      fetch('/api/getdata', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(m.key)
+      }).then(r => r.json()).then(data => ({ m, d: data[0] })).catch(() => null)
+    )
+  );
+
+  const valid = results.filter(r => r && r.d);
+  if (valid.length === 0) { grid.innerHTML = '<p style="padding:24px;color:#888">Keine Daten verfügbar – bitte später erneut versuchen.</p>'; return; }
+
+  const ts = new Date(valid[0].d.Zeitpunkt);
+  document.getElementById('ts').textContent =
+    `Stand: ${ts.toLocaleTimeString('de-DE', {hour:'2-digit',minute:'2-digit'})} – ${ts.toLocaleDateString('de-DE')}`;
+
+  grid.innerHTML = valid.map(({ m, d }) => renderCard(m, d)).join('');
+}
+
+loadAll();
+setInterval(loadAll, 15 * 60 * 1000);
+</script>
+</body>
+</html>

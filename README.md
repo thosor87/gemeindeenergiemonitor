@@ -49,4 +49,13 @@ Die Daten stammen aus dem [WattMonitor](https://wattmonitor.ewe-netz.de) von EWE
 
 ## Lizenz
 
-MIT – siehe [LICENSE](LICENSE)
+AGPL-3.0 – siehe [LICENSE](LICENSE)
+
+## Impressum
+
+Dieses Projekt ist eine Eigenentwicklung von [lilapixel](https://www.lilapixel.de).  
+Impressum: https://www.lilapixel.de/impressum
+
+## Quellcode
+
+https://github.com/thosor87/gemeindeenergiemonitor

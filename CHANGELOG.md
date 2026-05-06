@@ -1,0 +1,19 @@
+# Changelog
+
+## [1.0.0] – 2026-05-06
+
+### Added
+- Dashboard mit 9 Kacheln für alle Gemeinden der Samtgemeinde Dörpen
+- Eigenversorgungs-Ring (SVG, Prozent-Label inline)
+- Aquarell-inspirierter Hintergrund (CSS-Gradients, WattMonitor-Farbpalette)
+- Flip-Animation: Vorderseite Übersicht, Rückseite Detailansicht
+- Sankey-Diagramm auf der Rückseite (Erzeugungsquellen → Verbrauchssektoren)
+- Erzeugungsmix: Wind, Solar, Biomasse, Wasserkraft (gestapelter Balken)
+- Verbrauchsstruktur: Gewerbe, Privat, Kommune (gestapelter Balken)
+- Sortierung nach Eigenversorgungsgrad (höchster zuerst)
+- Automatische Aktualisierung alle 15 Minuten
+- Klick auf Kachel → Flip; Klick auf Gemeindenamen → WattMonitor
+- Vercel Serverless Function als CORS-Proxy (`api/getdata.js`)
+- Favicon (`favicon.svg`, grünes Badge mit ⚡)
+- Open Graph Meta-Tags (Titel, Beschreibung) für Link-Vorschauen
+- Responsives Grid-Layout

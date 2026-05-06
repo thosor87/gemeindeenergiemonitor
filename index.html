@@ -11,14 +11,6 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --green:  #16a34a;
-    --blue:   #1d6fb5;
-    --amber:  #b45309;
-    --red:    #b91c1c;
-    --bg:     #e8f5ec;
-  }
-
   body {
     font-family: 'Inter', -apple-system, sans-serif;
     min-height: 100vh;
@@ -34,35 +26,26 @@
   /* ── Header ── */
   header {
     background: rgba(255,255,255,.78);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(255,255,255,.55);
-    padding: 0 36px;
-    height: 60px;
+    padding: 0 36px; height: 60px;
     display: flex; align-items: center; justify-content: space-between;
     position: sticky; top: 0; z-index: 20;
     box-shadow: 0 1px 20px rgba(0,0,0,.07);
   }
-
   .brand { display: flex; align-items: center; gap: 12px; }
-
   .brand-icon {
     width: 34px; height: 34px;
     background: linear-gradient(135deg, #22c55e, #15803d);
-    border-radius: 9px;
-    display: flex; align-items: center; justify-content: center;
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
     font-size: 1rem; flex-shrink: 0;
     box-shadow: 0 2px 8px rgba(21,128,61,.3);
   }
-
   header h1 { font-size: 1rem; font-weight: 700; color: #0d1f10; letter-spacing: -.025em; }
-
   .header-right { display: flex; align-items: center; gap: 7px; font-size: .78rem; color: #4a6e52; }
-
   .dot { width: 7px; height: 7px; border-radius: 50%; background: #b8cebe; flex-shrink: 0; }
   .dot.live {
-    background: #22c55e;
-    box-shadow: 0 0 0 3px rgba(34,197,94,.2);
+    background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2);
     animation: pulse 2.5s ease-in-out infinite;
   }
   @keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.2)} 50%{box-shadow:0 0 0 7px rgba(34,197,94,.06)} }
@@ -71,37 +54,42 @@
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 18px;
-    padding: 24px 32px;
+    gap: 20px; padding: 24px 32px;
     max-width: 1480px; margin: 0 auto;
   }
 
-  /* ── Card ── */
-  .card {
-    background: rgba(255,255,255,.84);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 20px;
+  /* ── Flip Card ── */
+  .card-outer {
+    perspective: 1400px;
+    /* height set by JS */
+  }
+
+  .card-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .6s cubic-bezier(.4,0,.2,1);
+  }
+
+  .card-outer.flipped .card-inner { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 20px; overflow: hidden;
+    background: rgba(255,255,255,.86);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255,255,255,.92);
     box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.07),
                 inset 0 1px 0 rgba(255,255,255,.8);
-    overflow: hidden;
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  .card { cursor: pointer; }
-  .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 10px rgba(0,0,0,.07), 0 20px 44px rgba(0,0,0,.1),
-                inset 0 1px 0 rgba(255,255,255,.9);
   }
 
-  .card-stripe { height: 3px; }
+  .card-back { transform: rotateY(180deg); }
 
+  .card-stripe { height: 3px; flex-shrink: 0; }
   .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
 
-  /* Header row */
+  /* Front: header */
   .card-head { display: flex; align-items: center; gap: 10px; }
-
   .wappen {
     width: 38px; height: 38px; border-radius: 9px;
     border: 1px solid rgba(0,0,0,.07); background: rgba(240,249,244,.9);
@@ -110,59 +98,63 @@
     box-shadow: 0 1px 4px rgba(0,0,0,.06);
   }
   .wappen img { width: 30px; height: 30px; object-fit: contain; }
-
-  .card-head h2 { font-size: .97rem; font-weight: 700; letter-spacing: -.015em; color: #0d1f10; }
+  .card-head h2 { font-size: .97rem; font-weight: 700; letter-spacing: -.015em; color: #0d1f10; flex: 1; }
   .card-head a { text-decoration: none; color: inherit; }
   .card-head a:hover { color: #15803d; }
 
+  /* Flip button */
+  .flip-btn {
+    background: rgba(240,248,244,.85); border: 1px solid rgba(0,0,0,.09);
+    border-radius: 99px; padding: 4px 10px 4px 9px;
+    font-size: .68rem; font-weight: 600; color: #4a7055;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    font-family: inherit; white-space: nowrap; flex-shrink: 0;
+    transition: background .15s, box-shadow .15s;
+  }
+  .flip-btn:hover { background: rgba(220,244,230,.95); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+
   /* Ring */
-  .ring-wrap { display: flex; justify-content: center; padding: 2px 0; }
-
-  /* Mix sections */
-  .mix-section { display: flex; flex-direction: column; gap: 5px; }
-
-  .mix-title {
-    display: flex; align-items: center; gap: 5px;
-    font-size: .64rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .07em;
-    color: #6a9272;
-  }
-
-  .mix-title svg { opacity: .7; }
-
-  .mix-bar {
-    height: 7px; border-radius: 99px; display: flex; overflow: hidden;
-    background: rgba(0,0,0,.06); gap: 2px;
-  }
-  .mix-bar > div { border-radius: 99px; }
-
-  .mix-chips { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-  .chip { display: flex; align-items: center; gap: 4px; font-size: .71rem; color: #3a5542; }
-  .chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-
-  /* Two mix sections side by side on wider cards */
-  .mix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ring-wrap { display: flex; justify-content: center; padding: 0; }
 
   /* KW boxes */
-  .kw-row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
-    padding-top: 10px; border-top: 1px solid rgba(0,0,0,.06);
-  }
+  .kw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .kw-box {
     background: rgba(237,248,241,.85); border: 1px solid rgba(0,0,0,.05);
     border-radius: 10px; padding: 7px 10px;
   }
-  .kw-label { font-size: .62rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #7aaa84; margin-bottom: 2px; }
+  .kw-label { font-size: .61rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #7aaa84; margin-bottom: 2px; }
   .kw-val { font-size: .88rem; font-weight: 700; color: #0d1f10; font-variant-numeric: tabular-nums; }
 
   /* Saldo */
+  .saldo-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; }
   .saldo {
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    padding: 7px 14px; border-radius: 99px;
-    font-size: .76rem; font-weight: 700; border: 1.5px solid; line-height: 1;
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 7px 10px; border-radius: 99px;
+    font-size: .75rem; font-weight: 700; border: 1.5px solid; line-height: 1;
   }
   .saldo.pos { background: rgba(240,253,244,.95); color: #15803d; border-color: #86efac; }
   .saldo.neg { background: rgba(254,242,242,.95); color: #b91c1c; border-color: #fca5a5; }
+
+  /* Back: nav */
+  .back-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,.06);
+  }
+  .back-title { font-size: .8rem; font-weight: 700; color: #0d1f10; }
+
+  /* Back: sankey */
+  .sankey-wrap {
+    padding: 4px 0 2px;
+    overflow: visible;
+  }
+
+  /* Back: legend rows */
+  .legend-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,.06); }
+  .legend-col-title { font-size: .63rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #7aaa84; margin-bottom: 5px; display: flex; align-items: center; gap: 4px; }
+  .legend-row { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
+  .legend-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .legend-label { font-size: .71rem; color: #3a5542; white-space: nowrap; flex: 1; }
+  .legend-kw { font-size: .71rem; font-weight: 700; color: #0d1f10; font-variant-numeric: tabular-nums; text-align: right; }
 
   /* Footer */
   footer { text-align: center; font-size: .7rem; color: #5a7862; padding: 18px 32px 32px; }
@@ -172,8 +164,7 @@
   @media (max-width: 640px) {
     header { padding: 0 16px; }
     header h1 { font-size: .88rem; }
-    .grid { padding: 10px; gap: 10px; }
-    .mix-grid { grid-template-columns: 1fr; }
+    .grid { padding: 10px; gap: 12px; }
   }
 </style>
 </head>
@@ -210,8 +201,8 @@ const MUNICIPALITIES = [
   { name: "Wippingen",  slug: "wippingen",  key: "03454060" },
 ];
 
-const GEN_C  = { wind: "#2d8fda", solar: "#e09000", bio: "#22c55e", wasser: "#06b6d4" };
-const CON_C  = { gewerbe: "#f97316", privat: "#8b5cf6", kommune: "#94a3b8" };
+const GEN_C = { wind:"#2d8fda", solar:"#e09000", bio:"#22c55e", wasser:"#06b6d4" };
+const CON_C = { gewerbe:"#f97316", privat:"#8b5cf6", kommune:"#94a3b8" };
 
 function statusColor(p) {
   if (p >= 200) return "#16a34a";
@@ -222,10 +213,10 @@ function statusColor(p) {
 
 function arcPath(pct) {
   const r = 38, cx = 50, cy = 50;
-  const a = Math.min(pct / 100, 1) * 360;
-  if (a >= 360) return `M ${cx} ${cy-r} A ${r} ${r} 0 1 1 ${cx-.001} ${cy-r}`;
-  const rad = (a - 90) * Math.PI / 180;
-  return `M ${cx} ${cy-r} A ${r} ${r} 0 ${a>180?1:0} 1 ${cx+r*Math.cos(rad)} ${cy+r*Math.sin(rad)}`;
+  const a = Math.min(pct/100,1)*360;
+  if (a >= 360) return `M${cx} ${cy-r} A${r} ${r} 0 1 1 ${cx-.001} ${cy-r}`;
+  const rad = (a-90)*Math.PI/180;
+  return `M${cx} ${cy-r} A${r} ${r} 0 ${a>180?1:0} 1 ${cx+r*Math.cos(rad)} ${cy+r*Math.sin(rad)}`;
 }
 
 function fmtPct(p) {
@@ -234,106 +225,232 @@ function fmtPct(p) {
   return String(p);
 }
 
-function mixBar(bars) {
-  return `<div class="mix-bar">${
-    bars.map(b=>`<div style="width:${b.val}%;background:${b.col}" title="${b.label}: ${b.val}%"></div>`).join('')
-  }</div>
-  <div class="mix-chips">${
-    bars.map(b=>`<div class="chip"><div class="chip-dot" style="background:${b.col}"></div>${b.label}&nbsp;${b.val}%</div>`).join('')
-  }</div>`;
+function kw(w) { return (w/1000).toFixed(0)+' kW'; }
+
+/* ── Sankey SVG ── */
+function renderSankey(d) {
+  const e = d.ErzeugungSumme, v = d.VerbrauchSumme;
+  const maxVal = Math.max(e, v);
+  const H = 150, barW = 26, lx = 62, rx = 214; // bar x positions (leave room for labels)
+
+  const gen = [
+    { label:"Wind",     kw: d.ErzeugungWind,     pct: d.ErzeugungWindProzent,     col: GEN_C.wind   },
+    { label:"Solar",    kw: d.ErzeugungPv,        pct: d.ErzeugungPvProzent,       col: GEN_C.solar  },
+    { label:"Biomasse", kw: d.ErzeugungBiomasse,  pct: d.ErzeugungBiomasseProzent, col: GEN_C.bio    },
+    { label:"Wasser",   kw: d.ErzeugungWasser,    pct: d.ErzeugungWasserProzent,   col: GEN_C.wasser },
+  ].filter(b => b.pct > 0);
+
+  const con = [
+    { label:"Gewerbe", kw: d.VerbrauchGewerbe, pct: d.VerbrauchGewerbeProzent, col: CON_C.gewerbe },
+    { label:"Privat",  kw: d.VerbrauchPrivat,  pct: d.VerbrauchPrivatProzent,  col: CON_C.privat  },
+    { label:"Kommune", kw: d.VerbrauchKommune, pct: d.VerbrauchKommuneProzent, col: CON_C.kommune },
+  ].filter(b => b.pct > 0);
+
+  const genTH = Math.round(e / maxVal * (H - 10));
+  const conTH = Math.round(v / maxVal * (H - 10));
+  const pad = 5; // top padding
+
+  // net flow block
+  const saldo = e - v;
+  const isPos = saldo >= 0;
+  const netH  = Math.round(Math.abs(saldo) / maxVal * (H - 10));
+
+  /* lay out left bars (gen) */
+  let lRects = '', lLabels = '';
+  const GAP = 3;
+  let ly = pad + (isPos ? 0 : netH + GAP); // if netbezug, gen starts lower
+  for (const s of gen) {
+    const h = Math.max(Math.round(s.pct/100 * genTH) - GAP, 4);
+    lRects  += `<rect x="${lx}" y="${ly.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" fill="${s.col}" rx="3" opacity=".9"/>`;
+    lLabels += `<text x="${lx-4}" y="${(ly+h/2).toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="8.5" fill="#4a6e52" font-weight="600">${s.label}</text>`;
+    ly += h + GAP;
+  }
+  const genBot = ly - GAP;
+  const genTop = pad + (isPos ? 0 : netH + GAP);
+
+  /* net block on generation side (if Netzbezug: add it above gen) */
+  if (!isPos) {
+    lRects += `<rect x="${lx}" y="${pad.toFixed(1)}" width="${barW}" height="${netH.toFixed(1)}" fill="#cbd5e1" rx="3" opacity=".6"/>`;
+    lLabels += `<text x="${lx-4}" y="${(pad+netH/2).toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="8" fill="#94a3b8" font-weight="600">Netz</text>`;
+  }
+
+  /* lay out right bars (con) */
+  let rRects = '', rLabels = '';
+  let cy2 = pad + (isPos ? netH + GAP : 0);
+  for (const c of con) {
+    const h = Math.max(Math.round(c.pct/100 * conTH) - GAP, 4);
+    rRects  += `<rect x="${rx}" y="${cy2.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" fill="${c.col}" rx="3" opacity=".9"/>`;
+    rLabels += `<text x="${rx+barW+4}" y="${(cy2+h/2).toFixed(1)}" text-anchor="start" dominant-baseline="middle" font-size="8.5" fill="#4a6e52" font-weight="600">${c.label} ${c.pct}%</text>`;
+    cy2 += h + GAP;
+  }
+  const conTop = pad + (isPos ? netH + GAP : 0);
+  const conBot = cy2 - GAP;
+
+  /* net block on right side (if Netzeinspeisung: add it above con) */
+  if (isPos && netH > 0) {
+    rRects += `<rect x="${rx}" y="${pad.toFixed(1)}" width="${barW}" height="${netH.toFixed(1)}" fill="#86efac" rx="3" opacity=".7"/>`;
+    rLabels += `<text x="${rx+barW+4}" y="${(pad+netH/2).toFixed(1)}" text-anchor="start" dominant-baseline="middle" font-size="8" fill="#15803d" font-weight="600">Einspeisung</text>`;
+  }
+
+  /* flow band bezier — from right edge of gen to left edge of con */
+  const mx = (lx+barW+rx)/2;
+  const band = [
+    `M${lx+barW},${genTop.toFixed(1)}`,
+    `C${mx},${genTop.toFixed(1)} ${mx},${conTop.toFixed(1)} ${rx},${conTop.toFixed(1)}`,
+    `L${rx},${conBot.toFixed(1)}`,
+    `C${mx},${conBot.toFixed(1)} ${mx},${genBot.toFixed(1)} ${lx+barW},${genBot.toFixed(1)}`,
+    'Z'
+  ].join(' ');
+
+  /* total labels */
+  const genLabel = kw(e);
+  const conLabel = kw(v);
+  const totalY = H + 18;
+
+  return `<div class="sankey-wrap">
+    <svg width="100%" viewBox="0 -2 302 ${H+28}" style="overflow:visible">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity=".15"/>
+          <stop offset="50%" stop-color="#86efac" stop-opacity=".08"/>
+          <stop offset="100%" stop-color="#f97316" stop-opacity=".12"/>
+        </linearGradient>
+      </defs>
+      <!-- flow band -->
+      <path d="${band}" fill="url(#bg)" stroke="rgba(100,180,130,.25)" stroke-width=".8"/>
+      <!-- bars -->
+      ${lRects}${rRects}
+      <!-- labels -->
+      ${lLabels}${rLabels}
+      <!-- total kW labels below -->
+      <text x="${lx+barW/2}" y="${totalY}" text-anchor="middle" font-size="8" fill="#4a6e52" font-weight="700">${genLabel}</text>
+      <text x="${rx+barW/2}" y="${totalY}" text-anchor="middle" font-size="8" fill="#4a6e52" font-weight="700">${conLabel}</text>
+      <text x="${lx+barW/2}" y="${totalY+10}" text-anchor="middle" font-size="7" fill="#94a3b8">Erzeugt</text>
+      <text x="${rx+barW/2}" y="${totalY+10}" text-anchor="middle" font-size="7" fill="#94a3b8">Verbraucht</text>
+    </svg>
+  </div>`;
 }
 
-const iconGen = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
-const iconCon = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="16 3 12 7 8 3"/></svg>`;
-const iconUp  = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`;
-const iconDn  = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+/* ── Icons ── */
+const iUp = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`;
+const iDn = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+const iFlip= `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4"/><path d="M15 3h4a2 2 0 0 1 2 2v4"/><path d="M9 21H5a2 2 0 0 1-2-2v-4"/><path d="M15 21h4a2 2 0 0 0 2-2v-4"/></svg>`;
+const iExt = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
 
+/* ── Card ── */
 function renderCard(m, d) {
   const v = d.VerbrauchSumme, e = d.ErzeugungSumme;
-  const pct   = v > 0 ? Math.round(e / v * 100) : 0;
+  const pct   = v > 0 ? Math.round(e/v*100) : 0;
   const saldo = e - v;
   const col   = statusColor(pct);
   const label = fmtPct(pct);
   const fs    = label.length > 5 ? 10 : label.length > 4 ? 12 : 15;
+  const isPos = saldo >= 0;
 
+  /* ring SVG */
   const ring = `
     <svg width="152" height="152" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="11"/>
-      ${pct>=100 ? `<circle cx="50" cy="50" r="38" fill="none" stroke="${col}" stroke-width="20" opacity=".08"/>` : ''}
+      <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="11"/>
+      ${pct>=100?`<circle cx="50" cy="50" r="38" fill="none" stroke="${col}" stroke-width="20" opacity=".07"/>`:''}
       <path d="${arcPath(pct)}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round"/>
       <text x="50" y="46" text-anchor="middle" dominant-baseline="middle"
             font-size="${fs}" font-weight="800" fill="${col}"
             font-family="Inter,-apple-system,sans-serif">${label}%</text>
-      <text x="50" y="61" text-anchor="middle"
-            font-size="5.8" fill="#7aaa84"
+      <text x="50" y="62" text-anchor="middle" font-size="5.8" fill="#7aaa84"
             font-family="Inter,-apple-system,sans-serif">Eigenversorgung</text>
     </svg>`;
 
-  const genBars = [
-    { label: "Wind",     val: d.ErzeugungWindProzent,     col: GEN_C.wind },
-    { label: "Solar",    val: d.ErzeugungPvProzent,       col: GEN_C.solar },
-    { label: "Biomasse", val: d.ErzeugungBiomasseProzent, col: GEN_C.bio },
-    { label: "Wasser",   val: d.ErzeugungWasserProzent,   col: GEN_C.wasser },
-  ].filter(b => b.val > 0);
+  /* legend for back */
+  const genRows = [
+    { label:"Wind",     kw:d.ErzeugungWind,    pct:d.ErzeugungWindProzent,     col:GEN_C.wind   },
+    { label:"Solar",    kw:d.ErzeugungPv,       pct:d.ErzeugungPvProzent,       col:GEN_C.solar  },
+    { label:"Biomasse", kw:d.ErzeugungBiomasse, pct:d.ErzeugungBiomasseProzent, col:GEN_C.bio    },
+    { label:"Wasser",   kw:d.ErzeugungWasser,   pct:d.ErzeugungWasserProzent,   col:GEN_C.wasser },
+  ].filter(r=>r.pct>0);
 
-  const conBars = [
-    { label: "Gewerbe", val: d.VerbrauchGewerbeProzent, col: CON_C.gewerbe },
-    { label: "Privat",  val: d.VerbrauchPrivatProzent,  col: CON_C.privat },
-    { label: "Kommune", val: d.VerbrauchKommuneProzent, col: CON_C.kommune },
-  ].filter(b => b.val > 0);
+  const conRows = [
+    { label:"Gewerbe", kw:d.VerbrauchGewerbe, pct:d.VerbrauchGewerbeProzent, col:CON_C.gewerbe },
+    { label:"Privat",  kw:d.VerbrauchPrivat,  pct:d.VerbrauchPrivatProzent,  col:CON_C.privat  },
+    { label:"Kommune", kw:d.VerbrauchKommune, pct:d.VerbrauchKommuneProzent, col:CON_C.kommune },
+  ].filter(r=>r.pct>0);
 
-  const ewKw   = (e/1000).toFixed(0);
-  const vwKw   = (v/1000).toFixed(0);
-  const saldoK = Math.abs(saldo/1000).toFixed(0);
-  const isPos  = saldo >= 0;
+  const genLegend = genRows.map(r=>`
+    <div class="legend-row">
+      <div class="legend-dot" style="background:${r.col}"></div>
+      <span class="legend-label">${r.label} ${r.pct}%</span>
+      <span class="legend-kw">${kw(r.kw)}</span>
+    </div>`).join('');
 
-  return `
-  <div class="card" onclick="window.open('https://wattmonitor.ewe-netz.de/${m.slug}','_blank')">
-    <div class="card-stripe" style="background:${col}"></div>
-    <div class="card-body">
+  const conLegend = conRows.map(r=>`
+    <div class="legend-row">
+      <div class="legend-dot" style="background:${r.col}"></div>
+      <span class="legend-label">${r.label} ${r.pct}%</span>
+      <span class="legend-kw">${kw(r.kw)}</span>
+    </div>`).join('');
 
-      <div class="card-head">
-        <div class="wappen">
-          <img src="https://wattmonitor.ewe-netz.de/-/media/ewe-kip/inhaltsbilder/wappen/${m.key}_wappen.png"
-               onerror="this.style.display='none'" alt="">
+  const wappenSrc = `https://wattmonitor.ewe-netz.de/-/media/ewe-kip/inhaltsbilder/wappen/${m.key}_wappen.png`;
+  const wmUrl = `https://wattmonitor.ewe-netz.de/${m.slug}`;
+  const stopProp = `event.stopPropagation()`;
+
+  /* ── FRONT ── */
+  const front = `
+    <div class="card-face">
+      <div class="card-stripe" style="background:${col}"></div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="wappen"><img src="${wappenSrc}" onerror="this.style.display='none'" alt=""></div>
+          <h2><a href="${wmUrl}" target="_blank" onclick="${stopProp}">${m.name}</a></h2>
         </div>
-        <h2><a href="https://wattmonitor.ewe-netz.de/${m.slug}" target="_blank">${m.name}</a></h2>
-      </div>
-
-      <div class="ring-wrap">${ring}</div>
-
-      <div class="mix-grid">
-        ${genBars.length ? `
-        <div class="mix-section">
-          <div class="mix-title">${iconGen} Erzeugung</div>
-          ${mixBar(genBars)}
-        </div>` : ''}
-        ${conBars.length ? `
-        <div class="mix-section">
-          <div class="mix-title">${iconCon} Verbrauch</div>
-          ${mixBar(conBars)}
-        </div>` : ''}
-      </div>
-
-      <div class="kw-row">
-        <div class="kw-box">
-          <div class="kw-label">⚡ Erzeugt</div>
-          <div class="kw-val">${ewKw} kW</div>
+        <div class="ring-wrap">${ring}</div>
+        <div class="kw-row">
+          <div class="kw-box">
+            <div class="kw-label">⚡ Erzeugt</div>
+            <div class="kw-val">${kw(e)}</div>
+          </div>
+          <div class="kw-box">
+            <div class="kw-label">🏭 Verbraucht</div>
+            <div class="kw-val">${kw(v)}</div>
+          </div>
         </div>
-        <div class="kw-box">
-          <div class="kw-label">🏭 Verbraucht</div>
-          <div class="kw-val">${vwKw} kW</div>
+        <div class="saldo-row">
+          <div class="saldo ${isPos?'pos':'neg'}">
+            ${isPos?iUp+'&nbsp;Einspeisung':iDn+'&nbsp;Netzbezug'}:&nbsp;<b>${kw(Math.abs(saldo))}</b>
+          </div>
+          <button class="flip-btn" onclick="${stopProp};this.closest('.card-outer').classList.add('flipped')" title="Energiemix anzeigen">
+            ${iFlip} Mix
+          </button>
         </div>
       </div>
+    </div>`;
 
-      <div class="saldo ${isPos?'pos':'neg'}">
-        ${isPos ? iconUp+'&nbsp;Netzeinspeisung' : iconDn+'&nbsp;Netzbezug'}:&nbsp;<b>${saldoK} kW</b>
+  /* ── BACK ── */
+  const back = `
+    <div class="card-face card-back">
+      <div class="card-stripe" style="background:${col}"></div>
+      <div class="card-body">
+        <div class="back-nav">
+          <button class="flip-btn" onclick="${stopProp};this.closest('.card-outer').classList.remove('flipped')">← Zurück</button>
+          <span class="back-title">${m.name}</span>
+          <a href="${wmUrl}" target="_blank" onclick="${stopProp}" class="flip-btn">${iExt}&nbsp;WattMonitor</a>
+        </div>
+        ${renderSankey(d)}
+        <div class="legend-cols">
+          <div>
+            <div class="legend-col-title">⚡ Erzeugung</div>
+            ${genLegend}
+          </div>
+          <div>
+            <div class="legend-col-title">🏭 Verbrauch</div>
+            ${conLegend}
+          </div>
+        </div>
       </div>
+    </div>`;
 
-    </div>
-  </div>`;
+  return `<div class="card-outer"><div class="card-inner">${front}${back}</div></div>`;
 }
 
+/* ── Load ── */
 async function loadAll() {
   const grid = document.getElementById('grid');
   const dot  = document.getElementById('dot');
@@ -344,13 +461,13 @@ async function loadAll() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(m.key)
-      }).then(r => r.json()).then(data => ({ m, d: data[0] })).catch(() => null)
+      }).then(r=>r.json()).then(data=>({ m, d:data[0] })).catch(()=>null)
     )
   );
 
   const valid = results.filter(r => r && r.d);
   if (!valid.length) {
-    grid.innerHTML = '<p style="grid-column:1/-1;padding:48px;color:#5a7862;text-align:center;opacity:.7">Keine Daten verfügbar – bitte später erneut versuchen.</p>';
+    grid.innerHTML = '<p style="grid-column:1/-1;padding:48px;color:#5a7862;text-align:center">Keine Daten verfügbar.</p>';
     return;
   }
 
@@ -359,13 +476,22 @@ async function loadAll() {
     `Stand: ${ts.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} · ${ts.toLocaleDateString('de-DE')}`;
   dot.classList.add('live');
 
-  valid.sort((a, b) => {
+  valid.sort((a,b) => {
     const pa = a.d.VerbrauchSumme > 0 ? a.d.ErzeugungSumme/a.d.VerbrauchSumme : 0;
     const pb = b.d.VerbrauchSumme > 0 ? b.d.ErzeugungSumme/b.d.VerbrauchSumme : 0;
     return pb - pa;
   });
 
   grid.innerHTML = valid.map(({ m, d }) => renderCard(m, d)).join('');
+
+  /* set card heights to max(front, back) so flip works */
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.card-outer').forEach(outer => {
+      const [front, back] = outer.querySelectorAll('.card-face');
+      const h = Math.max(front.scrollHeight, back.scrollHeight);
+      outer.style.height = h + 'px';
+    });
+  });
 }
 
 loadAll();

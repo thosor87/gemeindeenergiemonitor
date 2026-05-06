@@ -83,6 +83,19 @@
                 inset 0 1px 0 rgba(255,255,255,.8);
   }
 
+  .card-front-clickable {
+    cursor: pointer;
+  }
+
+  .flip-hint {
+    position: absolute; bottom: 14px; right: 14px;
+    display: flex; align-items: center; gap: 4px;
+    font-size: .65rem; font-weight: 600; color: #94a3b8;
+    pointer-events: none;
+    opacity: .6;
+  }
+  .card-outer:hover .flip-hint { opacity: 1; color: #4a7055; }
+
   .card-back { transform: rotateY(180deg); }
 
   .card-stripe { height: 3px; flex-shrink: 0; }
@@ -126,7 +139,6 @@
   .kw-val { font-size: .88rem; font-weight: 700; color: #0d1f10; font-variant-numeric: tabular-nums; }
 
   /* Saldo */
-  .saldo-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; }
   .saldo {
     flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
     padding: 7px 10px; border-radius: 99px;
@@ -394,7 +406,7 @@ function renderCard(m, d) {
 
   /* ── FRONT ── */
   const front = `
-    <div class="card-face">
+    <div class="card-face card-front-clickable" onclick="this.closest('.card-outer').classList.add('flipped')">
       <div class="card-stripe" style="background:${col}"></div>
       <div class="card-body">
         <div class="card-head">
@@ -412,15 +424,11 @@ function renderCard(m, d) {
             <div class="kw-val">${kw(v)}</div>
           </div>
         </div>
-        <div class="saldo-row">
-          <div class="saldo ${isPos?'pos':'neg'}">
-            ${isPos?iUp+'&nbsp;Einspeisung':iDn+'&nbsp;Netzbezug'}:&nbsp;<b>${kw(Math.abs(saldo))}</b>
-          </div>
-          <button class="flip-btn" onclick="${stopProp};this.closest('.card-outer').classList.add('flipped')" title="Energiemix anzeigen">
-            ${iFlip} Mix
-          </button>
+        <div class="saldo ${isPos?'pos':'neg'}">
+          ${isPos?iUp+'&nbsp;Einspeisung':iDn+'&nbsp;Netzbezug'}:&nbsp;<b>${kw(Math.abs(saldo))}</b>
         </div>
       </div>
+      <div class="flip-hint">${iFlip} Energiemix</div>
     </div>`;
 
   /* ── BACK ── */

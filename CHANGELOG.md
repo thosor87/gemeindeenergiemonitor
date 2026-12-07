@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.1] – 2026-12-07
+
+### Fixed
+- Keine Daten mehr: WattMonitor-API erwartet jetzt `{ municipalityKey, communes }` statt des nackten Gemeindeschlüssels im Request-Body
+
 ## [1.0.0] – 2026-05-06
 
 ### Added

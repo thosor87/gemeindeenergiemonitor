@@ -479,7 +479,7 @@ async function loadAll() {
       fetch('/api/getdata', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(m.key)
+        body: JSON.stringify({ municipalityKey: m.key, communes: [] })
       }).then(r=>r.json()).then(data=>({ m, d:data[0] })).catch(()=>null)
     )
   );

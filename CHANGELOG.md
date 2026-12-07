@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- Neues Zeichen im LILAPIXEL-Digital-Stil (Digital-Grün mit gelbem Akzent) als Favicon, Apple-Touch-Icon, App-Icons (Manifest) und im Seitenkopf
+
 ## [1.0.1] – 2026-12-07
 
 ### Fixed

@@ -28,6 +28,9 @@ Dörpen · Dersum · Heede · Kluse · Lehe · Neubörger · Neulehe · Walchum 
 | Hosting | Vercel |
 
 Die Serverless Function unter `api/getdata.js` fungiert als CORS-Proxy zur WattMonitor-API.
+Sie reicht nur Abfragen für die neun Gemeinden weiter (Liste `ALLOWED_KEYS`; neue Gemeinde dort und in `index.html` eintragen) und hält Antworten eine Minute im Zwischenspeicher.
+
+Tests: `node --test test/getdata.test.js`
 
 ## Lokal ausführen
 

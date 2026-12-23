@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Security
+- Härtung des Proxys `api/getdata.js`: Eingaben werden geprüft, es gehen nur noch die erwarteten Felder für die neun Gemeinden weiter, Antworten liegen eine Minute im Zwischenspeicher, Fehler antworten genau einmal und ohne interne Meldungen. Wächtertests in `test/getdata.test.js`.
+
 ### Changed
 - Neues Zeichen im LILAPIXEL-Digital-Stil (Digital-Grün mit gelbem Akzent) als Favicon, Apple-Touch-Icon, App-Icons (Manifest) und im Seitenkopf
 

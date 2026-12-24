@@ -251,7 +251,7 @@ function kw(w) { return (w/1000).toFixed(0)+' kW'; }
 /* ── Sankey SVG ── */
 function renderSankey(d) {
   const e = d.ErzeugungSumme, v = d.VerbrauchSumme;
-  const maxVal = Math.max(e, v);
+  const maxVal = Math.max(e, v, 1); // 1 verhindert Division durch 0 (NaN im SVG)
   const H = 150, barW = 26, lx = 62, rx = 214; // bar x positions (leave room for labels)
 
   const gen = [

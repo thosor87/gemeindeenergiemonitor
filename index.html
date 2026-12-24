@@ -248,24 +248,41 @@ function fmtPct(p) {
 
 function kw(w) { return (w/1000).toFixed(0)+' kW'; }
 
+/* ── Datenzeilen (Sankey und Legende) ── */
+function genRows(d) {
+  return [
+    { label:"Wind",     kw: d.ErzeugungWind,     pct: d.ErzeugungWindProzent,     col: GEN_C.wind   },
+    { label:"Solar",    kw: d.ErzeugungPv,        pct: d.ErzeugungPvProzent,       col: GEN_C.solar  },
+    { label:"Biomasse", kw: d.ErzeugungBiomasse,  pct: d.ErzeugungBiomasseProzent, col: GEN_C.bio    },
+    { label:"Wasser",   kw: d.ErzeugungWasser,    pct: d.ErzeugungWasserProzent,   col: GEN_C.wasser },
+  ].filter(r => r.pct > 0);
+}
+
+function conRows(d) {
+  return [
+    { label:"Gewerbe", kw: d.VerbrauchGewerbe, pct: d.VerbrauchGewerbeProzent, col: CON_C.gewerbe },
+    { label:"Privat",  kw: d.VerbrauchPrivat,  pct: d.VerbrauchPrivatProzent,  col: CON_C.privat  },
+    { label:"Kommune", kw: d.VerbrauchKommune, pct: d.VerbrauchKommuneProzent, col: CON_C.kommune },
+  ].filter(r => r.pct > 0);
+}
+
+function legendHtml(rows) {
+  return rows.map(r=>`
+    <div class="legend-row">
+      <div class="legend-dot" style="background:${r.col}"></div>
+      <span class="legend-label">${r.label} ${r.pct}%</span>
+      <span class="legend-kw">${kw(r.kw)}</span>
+    </div>`).join('');
+}
+
 /* ── Sankey SVG ── */
 function renderSankey(d) {
   const e = d.ErzeugungSumme, v = d.VerbrauchSumme;
   const maxVal = Math.max(e, v);
   const H = 150, barW = 26, lx = 62, rx = 214; // bar x positions (leave room for labels)
 
-  const gen = [
-    { label:"Wind",     kw: d.ErzeugungWind,     pct: d.ErzeugungWindProzent,     col: GEN_C.wind   },
-    { label:"Solar",    kw: d.ErzeugungPv,        pct: d.ErzeugungPvProzent,       col: GEN_C.solar  },
-    { label:"Biomasse", kw: d.ErzeugungBiomasse,  pct: d.ErzeugungBiomasseProzent, col: GEN_C.bio    },
-    { label:"Wasser",   kw: d.ErzeugungWasser,    pct: d.ErzeugungWasserProzent,   col: GEN_C.wasser },
-  ].filter(b => b.pct > 0);
-
-  const con = [
-    { label:"Gewerbe", kw: d.VerbrauchGewerbe, pct: d.VerbrauchGewerbeProzent, col: CON_C.gewerbe },
-    { label:"Privat",  kw: d.VerbrauchPrivat,  pct: d.VerbrauchPrivatProzent,  col: CON_C.privat  },
-    { label:"Kommune", kw: d.VerbrauchKommune, pct: d.VerbrauchKommuneProzent, col: CON_C.kommune },
-  ].filter(b => b.pct > 0);
+  const gen = genRows(d);
+  const con = conRows(d);
 
   const genTH = Math.round(e / maxVal * (H - 10));
   const conTH = Math.round(v / maxVal * (H - 10));
@@ -382,32 +399,8 @@ function renderCard(m, d) {
     </svg>`;
 
   /* legend for back */
-  const genRows = [
-    { label:"Wind",     kw:d.ErzeugungWind,    pct:d.ErzeugungWindProzent,     col:GEN_C.wind   },
-    { label:"Solar",    kw:d.ErzeugungPv,       pct:d.ErzeugungPvProzent,       col:GEN_C.solar  },
-    { label:"Biomasse", kw:d.ErzeugungBiomasse, pct:d.ErzeugungBiomasseProzent, col:GEN_C.bio    },
-    { label:"Wasser",   kw:d.ErzeugungWasser,   pct:d.ErzeugungWasserProzent,   col:GEN_C.wasser },
-  ].filter(r=>r.pct>0);
-
-  const conRows = [
-    { label:"Gewerbe", kw:d.VerbrauchGewerbe, pct:d.VerbrauchGewerbeProzent, col:CON_C.gewerbe },
-    { label:"Privat",  kw:d.VerbrauchPrivat,  pct:d.VerbrauchPrivatProzent,  col:CON_C.privat  },
-    { label:"Kommune", kw:d.VerbrauchKommune, pct:d.VerbrauchKommuneProzent, col:CON_C.kommune },
-  ].filter(r=>r.pct>0);
-
-  const genLegend = genRows.map(r=>`
-    <div class="legend-row">
-      <div class="legend-dot" style="background:${r.col}"></div>
-      <span class="legend-label">${r.label} ${r.pct}%</span>
-      <span class="legend-kw">${kw(r.kw)}</span>
-    </div>`).join('');
-
-  const conLegend = conRows.map(r=>`
-    <div class="legend-row">
-      <div class="legend-dot" style="background:${r.col}"></div>
-      <span class="legend-label">${r.label} ${r.pct}%</span>
-      <span class="legend-kw">${kw(r.kw)}</span>
-    </div>`).join('');
+  const genLegend = legendHtml(genRows(d));
+  const conLegend = legendHtml(conRows(d));
 
   const wappenSrc = `https://wattmonitor.ewe-netz.de/-/media/ewe-kip/inhaltsbilder/wappen/${m.key}_wappen.png`;
   const wmUrl = `https://wattmonitor.ewe-netz.de/${m.slug}`;
